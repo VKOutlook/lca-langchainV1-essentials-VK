@@ -9,8 +9,18 @@ from langchain.chat_models import init_chat_model
 from langchain_community.utilities import SQLDatabase
 from langchain_core.messages import SystemMessage
 from langchain_core.tools import tool
+from langchain_openai import ChatOpenAI
 
-llm = init_chat_model("openai:gpt-5")
+
+from dotenv import load_dotenv
+import os
+
+load_dotenv(override=True)
+
+# llm = init_chat_model("openai:gpt-5")
+llm = ChatOpenAI(model=os.environ["GITHUB_MODEL"],
+                 base_url=os.environ["GITHUB_ENDPOINT"],
+                 api_key=os.environ["GITHUB_TOKEN"])
 
 # Get the database, store it locally
 
